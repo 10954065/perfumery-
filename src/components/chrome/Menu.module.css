@@ -1,0 +1,202 @@
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--paper);
+  background:
+    radial-gradient(120% 80% at 85% 0%, #8a2228 0%, transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, #3a0e11 0%, transparent 70%),
+    var(--oxblood);
+  clip-path: circle(0% at calc(100% - 120px) 46px);
+  visibility: hidden;
+  transition:
+    clip-path 0.9s var(--ease-in-out),
+    visibility 0s linear 0.9s;
+}
+
+.menu[data-open="true"] {
+  clip-path: circle(150% at calc(100% - 120px) 46px);
+  visibility: visible;
+  transition:
+    clip-path 0.9s var(--ease-in-out),
+    visibility 0s;
+}
+
+.close {
+  position: absolute;
+  top: 22px;
+  /* The header's bag button (46px) and gap (10px) sit to the right of its Menu toggle. */
+  right: calc(var(--gutter) + 56px);
+  z-index: 1;
+  height: 46px;
+  padding: 0 28px;
+  border: 1px solid color-mix(in srgb, var(--paper) 35%, transparent);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--paper);
+  transition:
+    background 0.35s var(--ease-out),
+    color 0.35s var(--ease-out);
+}
+
+.close:hover,
+.close:focus-visible {
+  background: var(--paper);
+  color: var(--oxblood);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  grid-template-rows: 1fr auto;
+  gap: 48px 6vw;
+  min-height: 100%;
+  padding: calc(var(--header-h) + 40px) var(--gutter) 40px;
+}
+
+.primary {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.primaryLink {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0 18px;
+  border-bottom: 1px solid color-mix(in srgb, var(--paper) 16%, transparent);
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.8s var(--ease-out);
+}
+
+.menu[data-open="true"] .primaryLink {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.25s + var(--i) * 0.08s);
+}
+
+.primaryLabel {
+  font-family: var(--serif);
+  font-size: clamp(44px, 6.4vw, 104px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transition:
+    transform 0.5s var(--ease-out),
+    color 0.3s;
+}
+
+.primaryLink:hover .primaryLabel,
+.primaryLink:focus-visible .primaryLabel {
+  font-style: italic;
+  color: var(--gold-soft);
+  transform: translateX(18px);
+}
+
+.primaryNote {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.extraits :global(.eyebrow) {
+  color: var(--gold-soft);
+  margin-bottom: 18px;
+}
+
+.extraits ul {
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+
+.extraitLink {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--paper) 10%, transparent);
+  transition: padding 0.4s var(--ease-out);
+}
+
+.extraitLink:hover,
+.extraitLink:focus-visible {
+  padding-left: 10px;
+}
+
+.extraitIndex {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold-soft);
+}
+
+.extraitName {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-style: italic;
+}
+
+.extraitFamily {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.meta {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding-top: 28px;
+  border-top: 1px solid color-mix(in srgb, var(--paper) 18%, transparent);
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.meta :global(.eyebrow) {
+  color: var(--gold-soft);
+  margin-bottom: 8px;
+}
+
+.mail {
+  border-bottom: 1px solid currentColor;
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .meta {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .extraitFamily {
+    display: none;
+  }
+}
+
+/* Matches the header's compact sizes. */
+@media (max-width: 760px) {
+  .close {
+    top: 14px;
+    right: calc(var(--gutter) + 48px);
+    height: 38px;
+    padding: 0 16px;
+    font-size: 10px;
+  }
+}

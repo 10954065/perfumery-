@@ -1,0 +1,419 @@
+.hero {
+  --burst: 0;
+  --scroll: 0;
+  position: relative;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 20px) var(--gutter) 90px;
+  background:
+    radial-gradient(70% 60% at 60% 45%, color-mix(in srgb, #fff 45%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--wall), color-mix(in srgb, var(--wall) 70%, var(--mood-bg)));
+  overflow: hidden;
+}
+
+.leaves {
+  position: absolute;
+  color: color-mix(in srgb, var(--ink) 70%, var(--wall));
+  opacity: 0.13;
+  filter: blur(7px);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  transform-origin: 20% 90%;
+  animation: sway 9s ease-in-out infinite alternate;
+}
+
+.leavesA {
+  top: -6%;
+  right: -4%;
+  width: 62vw;
+}
+
+.leavesB {
+  top: 22%;
+  left: 18%;
+  width: 46vw;
+  opacity: 0.09;
+  animation-duration: 12s;
+  animation-delay: -4s;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-2.5deg) translate3d(-10px, 0, 0) skewX(1deg);
+  }
+  to {
+    transform: rotate(2deg) translate3d(14px, 8px, 0) skewX(-1.5deg);
+  }
+}
+
+.copy {
+  position: relative;
+  /* Above the WebGL layer: no prop or passing bottle may cover the price or the bag button. */
+  z-index: calc(var(--z-canvas) + 1);
+  display: grid;
+  justify-items: start;
+  width: min(46vw, 760px);
+}
+
+.title {
+  position: relative;
+  display: grid;
+  perspective: 900px;
+  margin-bottom: 26px;
+  font-weight: 400;
+  line-height: 0.82;
+}
+
+.line1 {
+  font-family: var(--display);
+  font-size: clamp(72px, 11.5vw, 220px);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.line2 {
+  padding-left: 0.32em;
+  font-family: var(--serif);
+  font-size: clamp(78px, 12vw, 232px);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--red);
+}
+
+.letter {
+  display: inline-block;
+  transform: translate3d(
+      calc(var(--dx) * var(--burst) * 1px),
+      calc(var(--dy) * var(--burst) * 1px),
+      calc(var(--dz) * var(--burst) * 1px)
+    )
+    rotate(calc(var(--r) * var(--burst) * 1deg));
+  opacity: calc(1 - var(--burst) * 0.85);
+  will-change: transform;
+}
+
+.number {
+  position: absolute;
+  top: 0.4em;
+  left: calc(100% + 12px);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--oxblood);
+  white-space: nowrap;
+}
+
+.family {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.rule {
+  width: 60px;
+  height: 1px;
+  background: currentColor;
+}
+
+.tagline {
+  margin-top: 14px;
+  font-family: var(--serif);
+  font-size: clamp(30px, 3vw, 48px);
+  font-style: italic;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.description {
+  max-width: 44ch;
+  margin-top: 10px;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+.buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  margin-top: 26px;
+}
+
+.sizes {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--oxblood) 25%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 50%, transparent);
+}
+
+.size {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--oxblood);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.size[aria-checked="true"] {
+  background: var(--oxblood);
+  color: var(--paper);
+}
+
+.price {
+  min-width: 7.5ch;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.add {
+  height: 50px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: var(--oxblood);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  box-shadow: 0 16px 34px -18px var(--oxblood);
+  transition:
+    background 0.3s,
+    transform 0.4s var(--ease-out);
+}
+
+.add:hover {
+  background: var(--red);
+  transform: translateY(-2px);
+}
+
+.origin {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 34px;
+}
+
+.place {
+  font-family: var(--serif);
+  font-size: 32px;
+  line-height: 1.2;
+  color: var(--oxblood);
+}
+
+.place em {
+  color: var(--red);
+}
+
+.keyNotes {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.keyNotes span {
+  margin: 0 6px;
+  color: var(--gold);
+}
+
+.stamp {
+  flex: none;
+  width: 104px;
+  height: 104px;
+}
+
+.stampRing {
+  font-size: 7.6px;
+  font-weight: 700;
+  fill: var(--oxblood);
+  transform-origin: 0 0;
+  animation: spin 26s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.stampDots {
+  fill: none;
+  stroke: var(--oxblood);
+  stroke-width: 0.6;
+  stroke-dasharray: 0.6 2.4;
+}
+
+.stampCore {
+  fill: var(--oxblood);
+}
+
+.stampIndex {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-style: italic;
+  fill: var(--paper);
+}
+
+/* The bottle's box: the 3D bottle draws here, standing on the plinth. */
+.stage {
+  position: absolute;
+  top: 25vh;
+  left: 63%;
+  width: 24vh;
+  height: 48vh;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.prints {
+  position: absolute;
+  top: 0;
+  right: calc(var(--gutter) * 2);
+  width: 240px;
+  height: 100%;
+  pointer-events: none;
+}
+
+.print {
+  position: absolute;
+  right: 0;
+  transform: translateY(calc(var(--scroll) * (-140px - var(--i) * 90px))) rotate(calc(-8deg + var(--i) * 9deg));
+}
+
+.print:nth-child(1) {
+  top: 8vh;
+  right: 30px;
+}
+
+.print:nth-child(2) {
+  top: 37vh;
+  right: 90px;
+}
+
+.print:nth-child(3) {
+  top: 68vh;
+  right: 10px;
+}
+
+.counter,
+.strength {
+  position: absolute;
+  /* Above the WebGL plinth, like .copy; hidden with it until the intro is done. */
+  z-index: calc(var(--z-canvas) + 1);
+  bottom: 30px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.counter {
+  left: var(--gutter);
+}
+
+.counter span {
+  opacity: 0.5;
+}
+
+.strength {
+  right: var(--gutter);
+}
+
+/* Entrance after the intro. */
+.copy > *,
+.prints,
+.counter,
+.strength {
+  opacity: 0;
+  translate: 0 30px;
+  transition:
+    opacity 1s var(--ease-out),
+    translate 1.2s var(--ease-out);
+}
+
+.hero[data-ready="true"] .copy > *,
+.hero[data-ready="true"] .prints,
+.hero[data-ready="true"] .counter,
+.hero[data-ready="true"] .strength {
+  opacity: 1;
+  translate: none;
+}
+
+.hero[data-ready="true"] .copy > :nth-child(2) {
+  transition-delay: 0.12s;
+}
+
+.hero[data-ready="true"] .copy > :nth-child(n + 3) {
+  transition-delay: 0.22s;
+}
+
+.hero[data-ready="true"] .prints {
+  transition-delay: 0.4s;
+}
+
+@media (max-width: 1100px) {
+  .prints {
+    display: none;
+  }
+
+  .stage {
+    left: 72%;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    display: grid;
+    padding-bottom: 110px;
+  }
+
+  .copy {
+    width: 100%;
+  }
+
+  .stage {
+    position: relative;
+    top: auto;
+    left: auto;
+    order: -1;
+    justify-self: center;
+    width: 18vh;
+    height: 36vh;
+    margin: 0 auto 24vh;
+    transform: none;
+  }
+
+  .hero {
+    grid-template-rows: auto auto;
+  }
+
+  .number {
+    left: auto;
+    right: 0;
+    top: -1.6em;
+  }
+
+  .origin {
+    gap: 14px;
+  }
+
+  .stamp {
+    width: 80px;
+    height: 80px;
+  }
+}

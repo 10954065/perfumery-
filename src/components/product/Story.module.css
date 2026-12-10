@@ -1,0 +1,97 @@
+.story {
+  position: relative;
+  height: 260vh;
+  background: var(--mood-bg);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 4vw;
+  height: 100svh;
+  padding: var(--header-h) var(--gutter) 40px;
+  overflow: hidden;
+}
+
+.text {
+  display: grid;
+  gap: 28px;
+}
+
+.words {
+  --p: 0;
+  max-width: 22ch;
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.3vw, 56px);
+  font-weight: 350;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  perspective: 600px;
+}
+
+.word {
+  --t: clamp(0, calc((var(--p) * 1.35 * var(--n) - var(--i)) / 5), 1);
+  display: inline-block;
+  transform-origin: 50% 100%;
+  transform: translateY(calc((1 - var(--t)) * 0.5em)) rotateX(calc((1 - var(--t)) * 85deg));
+  opacity: calc(0.08 + var(--t) * 0.92);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 42px;
+  padding-top: 22px;
+  border-top: 1px solid color-mix(in srgb, var(--oxblood) 18%, transparent);
+}
+
+.facts dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.facts dd {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-style: italic;
+}
+
+.slot {
+  justify-self: center;
+  width: 30vh;
+  height: 62vh;
+}
+
+@media (max-width: 860px) {
+  .story {
+    height: 220vh;
+  }
+
+  .sticky {
+    grid-template-columns: 1fr;
+    grid-template-rows: 40% 1fr;
+    gap: 16px;
+    padding-top: calc(var(--header-h) + 10px);
+  }
+
+  .slot {
+    order: -1;
+    width: 18vh;
+    height: 100%;
+  }
+
+  .words {
+    font-size: clamp(22px, 5.6vw, 30px);
+  }
+
+  .facts dd {
+    font-size: 17px;
+  }
+}

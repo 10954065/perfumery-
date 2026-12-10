@@ -1,0 +1,47 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  min-width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  transition:
+    min-width 0.45s var(--ease-out),
+    height 0.45s var(--ease-out),
+    padding 0.45s var(--ease-out),
+    font-size 0.2s,
+    background 0.3s,
+    transform 0.3s var(--ease-out);
+}
+
+.cursor[data-label="true"] .pill {
+  min-width: 76px;
+  height: 76px;
+  padding: 0 16px;
+  background: var(--oxblood);
+  font-size: 11px;
+}
+
+.cursor[data-pressed="true"] .pill {
+  transform: translate(-50%, -50%) scale(0.8);
+}

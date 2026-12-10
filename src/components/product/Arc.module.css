@@ -1,0 +1,274 @@
+.section {
+  position: relative;
+  padding: 14vh 0 4vh;
+  background: var(--mood-bg);
+  overflow: hidden;
+}
+
+.head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding: 0 var(--gutter);
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.22em;
+  font-weight: 400;
+  line-height: 0.85;
+}
+
+.headingBold {
+  font-family: var(--display);
+  font-size: clamp(64px, 10.5vw, 200px);
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.headingItalic {
+  font-family: var(--serif);
+  font-size: clamp(70px, 11.5vw, 220px);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--red);
+}
+
+.headLink {
+  padding-bottom: 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--oxblood) 40%, transparent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.headLink span {
+  display: inline-block;
+  margin-left: 10px;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.headLink:hover span {
+  transform: translateX(6px);
+}
+
+.stage {
+  --card-w: clamp(170px, 19vw, 330px);
+  position: relative;
+  height: clamp(520px, 80vh, 880px);
+  margin-top: -2vh;
+  perspective: clamp(560px, 55vw, 1100px);
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.card {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: var(--card-w);
+  visibility: hidden;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.cardFace {
+  position: relative;
+  display: block;
+  aspect-ratio: 0.74;
+  border-radius: 3px;
+  background:
+    radial-gradient(80% 60% at 50% 40%, color-mix(in srgb, #fff 35%, transparent), transparent 75%),
+    var(--tint);
+  box-shadow: 0 30px 60px -40px rgb(43 20 22 / 0.5);
+  -webkit-user-drag: none;
+}
+
+.card[data-yours="true"] .cardFace {
+  background: transparent;
+  border: 1px dashed color-mix(in srgb, var(--oxblood) 55%, transparent);
+  box-shadow: none;
+}
+
+.cardNumber {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--oxblood);
+}
+
+.cardDot {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.cardBottle {
+  position: absolute;
+  inset: 12% 16% 12%;
+}
+
+.yours {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.cardMeta {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0 10px;
+  padding-top: 12px;
+}
+
+.cardName {
+  grid-column: 1 / -1;
+  font-family: var(--serif);
+  font-size: clamp(18px, 1.7vw, 28px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.card[data-yours="true"] .cardName {
+  font-style: italic;
+  color: var(--oxblood);
+}
+
+.cardFamily,
+.cardPrice {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+}
+
+.cardPrice {
+  font-weight: 700;
+  color: var(--oxblood);
+}
+
+.ribbon {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  visibility: hidden;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.3vw, 38px);
+  font-style: italic;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--red);
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+
+/* Worn & wanted. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter {
+  height: 44px;
+  padding: 0 22px;
+  border: 1px solid color-mix(in srgb, var(--oxblood) 25%, transparent);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.filter[aria-pressed="true"],
+.filter:hover {
+  background: var(--oxblood);
+  color: var(--paper);
+}
+
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 0.78;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 40px 70px -40px rgb(43 20 22 / 0.65);
+  -webkit-user-drag: none;
+}
+
+.photoArt {
+  position: absolute;
+  inset: 0;
+}
+
+.photoCaption {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 2px;
+  padding: 50px 16px 16px;
+  background: linear-gradient(transparent, rgb(20 8 10 / 0.75));
+  color: var(--paper);
+}
+
+.photoCategory {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.photoTitle {
+  font-family: var(--serif);
+  font-size: clamp(17px, 1.6vw, 24px);
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.photoScent {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  opacity: 0.75;
+}
+
+@media (max-width: 760px) {
+  .stage {
+    --card-w: 52vw;
+    height: 68vh;
+  }
+}

@@ -1,0 +1,266 @@
+.composition {
+  position: relative;
+  height: 260vh;
+  background: var(--mood-bg);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 1.1fr) 1fr;
+  align-items: center;
+  gap: 2vw;
+  height: 100svh;
+  padding: calc(var(--header-h) + 10px) var(--gutter) 90px;
+  overflow: hidden;
+}
+
+.left,
+.right {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 5vh;
+}
+
+.right {
+  justify-items: end;
+  text-align: right;
+}
+
+.title {
+  display: grid;
+  margin-top: -2vh;
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.titleBold {
+  font-family: var(--display);
+  font-size: clamp(36px, 3.8vw, 72px);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.titleItalic {
+  font-family: var(--serif);
+  font-size: clamp(44px, 4.6vw, 86px);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.tier {
+  display: grid;
+  gap: 10px;
+  min-width: min(100%, 360px);
+  opacity: 0.32;
+  transition: opacity 0.7s var(--ease-out);
+}
+
+.tier[data-active="true"] {
+  opacity: 1;
+}
+
+.tierLabel {
+  padding-bottom: 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--oxblood) 25%, transparent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.numeral {
+  margin-right: 8px;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.notes {
+  list-style: none;
+  font-family: var(--serif);
+  font-size: clamp(30px, 3vw, 52px);
+  font-style: italic;
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+.notes li {
+  transition: transform 0.8s var(--ease-out);
+}
+
+.tier[data-active="true"] .notes li {
+  transform: translateX(0);
+}
+
+/* Resting tiers sit slightly inward and slide out to the gutter when they play. */
+.tier[data-align="start"][data-active="false"] .notes li {
+  transform: translateX(12px);
+}
+
+.tier[data-align="end"][data-active="false"] .notes li {
+  transform: translateX(-12px);
+}
+
+.caption {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.center {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+.ring {
+  position: absolute;
+  width: min(66vh, 100%);
+  aspect-ratio: 1;
+  overflow: visible;
+}
+
+.ringText {
+  font-family: var(--sans);
+  font-size: 4.2px;
+  font-weight: 700;
+  fill: var(--oxblood);
+}
+
+.ringDots {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 0.35;
+  stroke-dasharray: 0.3 1.6;
+  opacity: 0.6;
+}
+
+.ringLine {
+  fill: none;
+  stroke: color-mix(in srgb, var(--red) 35%, transparent);
+  stroke-width: 0.15;
+}
+
+.slot {
+  width: 26vh;
+  height: 52vh;
+}
+
+.prints {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.print {
+  position: absolute;
+  width: 150px;
+}
+
+.print:nth-child(1) {
+  bottom: 21vh;
+  left: 25vw;
+  transform: rotate(-4deg);
+}
+
+.print:nth-child(2) {
+  bottom: 18vh;
+  right: 23vw;
+  transform: rotate(5deg);
+}
+
+.progress {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  width: min(460px, 70vw);
+  transform: translateX(-50%);
+}
+
+.progressLabels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.progressLabels span[data-active="true"] {
+  color: var(--oxblood);
+}
+
+.track {
+  height: 1px;
+  background: color-mix(in srgb, var(--oxblood) 18%, transparent);
+}
+
+.bar {
+  display: block;
+  height: 2px;
+  margin-top: -0.5px;
+  background: var(--oxblood);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (max-width: 1100px) {
+  .prints {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .composition {
+    height: 240vh;
+  }
+
+  .sticky {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 12px;
+  }
+
+  .center {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .left {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .left .tier {
+    display: none;
+  }
+
+  .right {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    grid-template-columns: 1fr 1fr;
+    justify-items: start;
+    text-align: left;
+    gap: 16px;
+  }
+
+  .notes {
+    font-size: 22px;
+  }
+
+  .slot {
+    width: 18vh;
+    height: 36vh;
+  }
+
+  .progress {
+    display: none;
+  }
+}

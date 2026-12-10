@@ -1,0 +1,160 @@
+/* ÉCORCE — Maison de Parfum, Accra. Design tokens and base styles. */
+
+:root {
+  --paper: #f6efe9;
+  --cream: #eee4da;
+  --ink: #2b1416;
+  --ink-soft: #6f5a56;
+  --oxblood: #6e1a1e;
+  --red: #b3261e;
+  --gold: #c9a04e;
+  --gold-soft: #e2c58a;
+  --night: #1a0d0e;
+
+  /* Per-scent mood, blended live by the home carousel and set per product. */
+  --mood-bg: #f6efe9;
+  --mood-seal: #4a2418;
+  --wall: #e9d6c1;
+
+  --serif: var(--font-fraunces), "Iowan Old Style", "Times New Roman", serif;
+  --sans: var(--font-manrope), "Segoe UI", system-ui, sans-serif;
+  --display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+
+  --gutter: clamp(20px, 2.6vw, 48px);
+  --header-h: clamp(84px, 9vw, 120px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Layering: page < grain < intro < WebGL bottles < header < overlays < cursor. */
+  --z-grain: 20;
+  --z-intro: 30;
+  --z-canvas: 40;
+  --z-header: 50;
+  --z-overlay: 60;
+  --z-cursor: 90;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--mood-bg);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+html.scroll-locked {
+  overflow: hidden;
+}
+
+body {
+  min-height: 100svh;
+  overflow-x: clip;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  background: var(--mood-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Film grain over the page (below the bottles so the glass stays clean). */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.08 0 0 0 0 0.09 0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+}
+
+::selection {
+  background: var(--oxblood);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: calc(var(--z-cursor) + 1);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--oxblood);
+  color: var(--paper);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  transform: translateY(-160%);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Shared type voices. */
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.italic-accent {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

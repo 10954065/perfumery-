@@ -1,0 +1,259 @@
+.maison {
+  background: var(--mood-bg);
+}
+
+.hero {
+  display: grid;
+  gap: 4vh;
+  min-height: 92svh;
+  align-content: end;
+  padding: calc(var(--header-h) + 8vh) var(--gutter) 8vh;
+  background:
+    radial-gradient(60% 70% at 80% 20%, color-mix(in srgb, var(--gold) 18%, transparent), transparent 70%),
+    var(--wall);
+}
+
+.title {
+  max-width: 14ch;
+  font-family: var(--serif);
+  font-size: clamp(54px, 9vw, 170px);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.title em,
+.h2 em {
+  font-weight: 600;
+  color: var(--red);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 6vw;
+  align-items: end;
+}
+
+.lede {
+  max-width: 52ch;
+  font-size: clamp(17px, 1.3vw, 20px);
+  color: var(--ink-soft);
+}
+
+.address {
+  display: grid;
+  gap: 4px;
+  justify-self: end;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-style: normal;
+  color: var(--oxblood);
+}
+
+.addressLink {
+  margin-top: 10px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-bottom: 1px solid currentColor;
+  width: fit-content;
+}
+
+.h2 {
+  font-family: var(--serif);
+  font-size: clamp(40px, 5vw, 86px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.body {
+  max-width: 52ch;
+  margin-top: 18px;
+  color: var(--ink-soft);
+}
+
+.materials {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 6vw;
+  align-items: center;
+  padding: 16vh var(--gutter);
+}
+
+.materialsArt {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 50px 90px -50px rgb(43 20 22 / 0.6);
+}
+
+.materialList {
+  display: grid;
+  margin-top: 34px;
+  list-style: none;
+}
+
+.materialList li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--oxblood) 14%, transparent);
+}
+
+.materialList li span:first-child {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-style: italic;
+  color: var(--oxblood);
+}
+
+.materialList li span:last-child {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.services {
+  padding: 12vh var(--gutter);
+  background: var(--paper);
+}
+
+.serviceList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4vw;
+  margin-top: 8vh;
+  list-style: none;
+}
+
+.serviceNumber {
+  font-family: var(--display);
+  font-size: 64px;
+  line-height: 1;
+  color: var(--oxblood);
+}
+
+.serviceTitle {
+  margin-top: 18px;
+  font-family: var(--serif);
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.visit {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 6vw;
+  align-items: center;
+  padding: 16vh var(--gutter);
+  scroll-margin-top: var(--header-h);
+}
+
+.cta {
+  display: inline-grid;
+  place-items: center;
+  height: 56px;
+  margin-top: 30px;
+  padding: 0 32px;
+  border-radius: 999px;
+  background: var(--oxblood);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: background 0.3s;
+}
+
+.cta:hover {
+  background: var(--red);
+}
+
+.hours {
+  display: grid;
+  border-top: 1px solid color-mix(in srgb, var(--oxblood) 20%, transparent);
+}
+
+.hours div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--oxblood) 20%, transparent);
+}
+
+.hours dt {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--oxblood);
+}
+
+.hours dd {
+  font-size: 14px;
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.collection {
+  padding: 0 var(--gutter) 14vh;
+}
+
+.collection ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 4vw;
+  margin-top: 20px;
+  list-style: none;
+}
+
+.collectionLink {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--oxblood) 14%, transparent);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  transition: padding 0.4s var(--ease-out);
+}
+
+.collectionLink:hover {
+  padding-left: 12px;
+}
+
+.collectionName {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--oxblood);
+}
+
+@media (max-width: 860px) {
+  .heroGrid,
+  .materials,
+  .visit,
+  .serviceList,
+  .collection ul {
+    grid-template-columns: 1fr;
+  }
+
+  .address {
+    justify-self: start;
+  }
+}

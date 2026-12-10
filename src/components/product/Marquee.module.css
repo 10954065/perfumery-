@@ -1,0 +1,38 @@
+.marquee {
+  display: grid;
+  gap: 0;
+  padding: 10vh 0;
+  background: var(--mood-bg);
+  overflow: hidden;
+}
+
+.row {
+  white-space: nowrap;
+}
+
+.track {
+  display: inline-flex;
+  will-change: transform;
+}
+
+.row[data-row="0"] .track {
+  font-family: var(--display);
+  font-size: clamp(80px, 13vw, 240px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.row[data-row="1"] .track {
+  font-family: var(--serif);
+  font-size: clamp(56px, 8vw, 150px);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.15;
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--red);
+}
+
+.track span {
+  padding-right: 0.3em;
+}

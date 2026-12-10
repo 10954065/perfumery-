@@ -1,0 +1,272 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-header);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  padding: 22px var(--gutter) 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition:
+    opacity 0.9s var(--ease-out) 0.2s,
+    transform 0.9s var(--ease-out) 0.2s;
+}
+
+.header[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.header[data-visible="true"] > * {
+  pointer-events: auto;
+}
+
+.header[data-visible="false"] {
+  visibility: hidden;
+}
+
+.clock {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px 0 14px;
+  border: 1px solid color-mix(in srgb, var(--oxblood) 22%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 55%, transparent);
+  backdrop-filter: blur(8px);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+  font-variant-numeric: tabular-nums;
+  transition:
+    color 0.45s var(--ease-out),
+    background 0.45s var(--ease-out),
+    border-color 0.45s var(--ease-out);
+}
+
+.pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 50%, transparent);
+  animation: pulse 2.4s ease-out infinite;
+}
+
+.city {
+  font-weight: 800;
+}
+
+.zone {
+  opacity: 0.55;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 45%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
+
+.logo {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  color: var(--oxblood);
+  text-align: center;
+  transition: color 0.45s var(--ease-out);
+}
+
+.mark {
+  width: 22px;
+  height: 26px;
+  margin-bottom: 6px;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.logo:hover .mark {
+  transform: translateY(-3px) rotate(-6deg);
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  line-height: 1;
+  padding-left: 0.26em;
+}
+
+.sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menuButton {
+  height: 46px;
+  padding: 0 28px;
+  border: 1px solid color-mix(in srgb, var(--oxblood) 30%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 55%, transparent);
+  backdrop-filter: blur(8px);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+  transition:
+    background 0.35s var(--ease-out),
+    color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out);
+}
+
+.menuButton:hover {
+  background: var(--oxblood);
+  color: var(--paper);
+}
+
+/* Over dark sections (contact, footer) the header turns light-on-dark. */
+.header[data-tone="dark"] .logo {
+  color: var(--paper);
+}
+
+.header[data-tone="dark"] .clock,
+.header[data-tone="dark"] .menuButton {
+  border-color: color-mix(in srgb, var(--paper) 30%, transparent);
+  background: color-mix(in srgb, var(--night) 30%, transparent);
+  color: var(--paper);
+}
+
+.header[data-tone="dark"] .menuButton:hover {
+  background: var(--paper);
+  color: var(--oxblood);
+}
+
+.header[data-tone="dark"] .bagButton {
+  background: var(--paper);
+  color: var(--oxblood);
+}
+
+.bagButton {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--oxblood);
+  color: var(--paper);
+  transition:
+    transform 0.4s var(--ease-out),
+    background 0.45s var(--ease-out),
+    color 0.45s var(--ease-out);
+}
+
+.bagButton:hover {
+  transform: scale(1.06);
+}
+
+.bagIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 2px solid var(--paper);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: center;
+}
+
+.badge[data-filled="true"] {
+  background: var(--red);
+  animation: pop 0.5s var(--ease-out);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 760px) {
+  .header {
+    padding-top: 14px;
+  }
+
+  .clock {
+    height: 38px;
+    padding: 0 12px;
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .zone {
+    display: none;
+  }
+
+  .wordmark {
+    font-size: 17px;
+  }
+
+  .sub {
+    font-size: 12px;
+  }
+
+  .mark {
+    width: 18px;
+    height: 21px;
+    margin-bottom: 3px;
+  }
+
+  .menuButton {
+    height: 38px;
+    padding: 0 16px;
+    font-size: 10px;
+  }
+
+  .bagButton {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 420px) {
+  .city {
+    display: none;
+  }
+}

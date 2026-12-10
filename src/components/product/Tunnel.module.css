@@ -1,0 +1,121 @@
+.tunnel {
+  position: relative;
+  height: 320vh;
+  background: var(--mood-bg);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(60% 60% at 50% 50%, color-mix(in srgb, #fff 55%, var(--mood-bg)), var(--mood-bg) 70%);
+}
+
+.rings {
+  position: absolute;
+  inset: -20%;
+  background: repeating-radial-gradient(
+    circle at 50% 50%,
+    transparent 0 88px,
+    color-mix(in srgb, var(--oxblood) 10%, transparent) 88px 89px
+  );
+}
+
+.title {
+  position: absolute;
+  top: calc(var(--header-h) + 10px);
+  left: var(--gutter);
+  z-index: 2;
+  font-family: var(--serif);
+  font-size: clamp(30px, 3vw, 50px);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.title em {
+  color: var(--red);
+}
+
+.space {
+  position: absolute;
+  inset: 0;
+  perspective: 800px;
+  transform-style: preserve-3d;
+}
+
+.word {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-family: var(--display);
+  font-size: clamp(64px, 9vw, 170px);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.word[data-tone="0"] {
+  color: var(--oxblood);
+  font-style: italic;
+}
+
+.word[data-tone="1"] {
+  color: var(--ink);
+}
+
+.word[data-tone="2"] {
+  color: color-mix(in srgb, var(--red) 70%, var(--mood-bg));
+  font-style: italic;
+}
+
+.floatingPrint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26vh;
+  height: 56vh;
+  transform: translate(-50%, -50%);
+}
+
+.hint,
+.counter {
+  position: absolute;
+  bottom: 30px;
+  z-index: 2;
+}
+
+.hint {
+  left: var(--gutter);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.counter {
+  right: var(--gutter);
+  font-family: var(--serif);
+  font-size: 38px;
+  font-variant-numeric: tabular-nums;
+  color: var(--oxblood);
+}
+
+.counter small {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  opacity: 0.6;
+}

@@ -1,0 +1,344 @@
+.home {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+/* Interface fades in after the intro bloom. */
+.left,
+.place,
+.title,
+.controls,
+.corners {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 1s var(--ease-out) 0.5s,
+    transform 1.2s var(--ease-out) 0.5s;
+}
+
+.home[data-ready="true"] .left,
+.home[data-ready="true"] .place,
+.home[data-ready="true"] .corners {
+  opacity: 1;
+  transform: none;
+}
+
+.home[data-ready="true"] .title,
+.home[data-ready="true"] .controls {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+.title,
+.controls {
+  transform: translate(-50%, 18px);
+}
+
+.left {
+  position: absolute;
+  top: calc(var(--header-h) + 52px);
+  left: var(--gutter);
+  z-index: 2;
+  display: grid;
+  gap: 24px;
+}
+
+.lede {
+  display: grid;
+  gap: 14px;
+  font-weight: 400;
+}
+
+.ledeText {
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.2vw, 36px);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.dashes {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+}
+
+.dashes li {
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+  transition:
+    width 0.6s var(--ease-out),
+    background 0.4s;
+}
+
+.dashes li[data-active="true"] {
+  width: 40px;
+  background: var(--red);
+}
+
+.place {
+  position: absolute;
+  top: calc(var(--header-h) + 52px);
+  right: var(--gutter);
+  z-index: 2;
+  display: grid;
+  justify-items: end;
+  gap: 12px;
+}
+
+.hint {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* The seal. */
+.seal {
+  position: absolute;
+  top: 34vh;
+  left: 50%;
+  width: max(104vw, 180vh);
+  height: auto;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  pointer-events: none;
+  overflow: visible;
+}
+
+.sealStar {
+  fill: var(--mood-seal);
+}
+
+.sealLine {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 0.22;
+  opacity: 0.75;
+}
+
+.sealLineFaint {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 0.25;
+  stroke-dasharray: 0.5 1.4;
+  opacity: 0.5;
+}
+
+.sealManifesto {
+  /* font-size is set inline by StarSeal so the text closes its ring. */
+  font-family: var(--serif);
+  font-weight: 600;
+  fill: var(--gold);
+}
+
+.sealNotes {
+  font-family: var(--sans);
+  font-weight: 700;
+  fill: var(--gold-soft);
+  opacity: 0.85;
+}
+
+.sealTicks line {
+  stroke: var(--gold);
+  stroke-width: 0.2;
+  opacity: 0.55;
+}
+
+/* Hit areas over the WebGL bottles. */
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  touch-action: none;
+  cursor: grab;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.hit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 24px;
+  visibility: hidden;
+}
+
+.hit:focus-visible {
+  outline: 2px dashed var(--red);
+  outline-offset: 6px;
+}
+
+/* Current scent. */
+.title {
+  position: absolute;
+  top: 75vh;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: 92vw;
+  color: var(--paper);
+  text-align: center;
+  pointer-events: none;
+}
+
+.number {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--gold-soft);
+}
+
+.number span {
+  opacity: 0.6;
+}
+
+.name {
+  font-family: var(--serif);
+  font-size: clamp(46px, 6.4vw, 122px);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-shadow: 0 6px 40px rgb(0 0 0 / 0.25);
+  animation: nameIn 0.9s var(--ease-out);
+}
+
+@keyframes nameIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+  }
+}
+
+.family {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.controls {
+  position: absolute;
+  bottom: 3.5vh;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--paper);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid color-mix(in srgb, var(--paper) 35%, transparent);
+  border-radius: 50%;
+  font-size: 18px;
+  transition:
+    background 0.3s,
+    transform 0.4s var(--ease-out);
+}
+
+.arrow:hover {
+  background: color-mix(in srgb, var(--paper) 14%, transparent);
+  transform: scale(1.06);
+}
+
+.discover {
+  padding: 8px 22px;
+  border-inline: 1px solid color-mix(in srgb, var(--paper) 25%, transparent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.corners {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 3.5vh;
+  left: var(--gutter);
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.cornerLink,
+.cornerNote {
+  pointer-events: auto;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.cornerLink {
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.cornerLink:hover {
+  background: var(--oxblood);
+  color: var(--paper);
+}
+
+@media (max-width: 1100px) {
+  .cornerNote {
+    display: none;
+  }
+
+  .corners {
+    bottom: calc(3.5vh + 74px);
+    justify-content: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .left {
+    top: calc(var(--header-h) + 14px);
+    gap: 14px;
+  }
+
+  .place {
+    display: none;
+  }
+
+  .title {
+    top: 66vh;
+  }
+
+  .controls {
+    gap: 10px;
+  }
+
+  .arrow {
+    width: 44px;
+    height: 44px;
+  }
+
+  .discover {
+    padding: 6px 12px;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+}
