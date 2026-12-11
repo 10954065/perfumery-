@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Seal } from "@/components/brand/Seal";
 import { BOUTIQUE } from "@/data/site";
 import { countItems } from "@/lib/bag";
 import { useBagStore } from "@/store/bagStore";
@@ -62,17 +63,6 @@ function useDarkBackdrop(): boolean {
   return darkOn === pathname;
 }
 
-export function LogoMark({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 28" aria-hidden="true">
-      <rect x="9" y="1" width="6" height="4" rx="1" fill="currentColor" />
-      <rect x="10.5" y="5" width="3" height="2.5" fill="currentColor" />
-      <rect x="3" y="7.5" width="18" height="19" rx="5" fill="none" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M12 12.5c2.2 2.6 3.3 4.4 3.3 5.9a3.3 3.3 0 0 1-6.6 0c0-1.5 1.1-3.3 3.3-5.9Z" fill="currentColor" />
-    </svg>
-  );
-}
-
 function BagIcon() {
   return (
     <svg viewBox="0 0 20 20" aria-hidden="true" className={styles.bagIcon}>
@@ -102,7 +92,7 @@ export function Header() {
       </p>
 
       <Link href="/" className={styles.logo} aria-label="ÉCORCE Parfums, Accra, home">
-        <LogoMark className={styles.mark} />
+        <Seal className={styles.mark} />
         <span className={styles.wordmark}>ÉCORCE</span>
         <span className={styles.sub}>Parfums · Accra</span>
       </Link>
