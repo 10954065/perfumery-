@@ -1,24 +1,26 @@
-/* ÉCORCE — Maison de Parfum, Accra. Design tokens and base styles. */
+/* ÉCORCE, Maison de Parfum, Accra. Design tokens and base styles. */
 
 :root {
-  --paper: #f6efe9;
-  --cream: #eee4da;
-  --ink: #2b1416;
-  --ink-soft: #6f5a56;
-  --oxblood: #6e1a1e;
-  --red: #b3261e;
-  --gold: #c9a04e;
-  --gold-soft: #e2c58a;
-  --night: #1a0d0e;
+  /* A candlelit palette: parchment in shade, garnet and antique gold. */
+  --paper: #eee7dc;
+  --cream: #e2d8ca;
+  --ink: #2a1a17;
+  --ink-soft: #5c4a44;
+  --oxblood: #5c1c1e;
+  --red: #8c2f27;
+  --gold: #b0935c;
+  --gold-soft: #d2bf98;
+  --night: #1a1010;
 
   /* Per-scent mood, blended live by the home carousel and set per product. */
-  --mood-bg: #f6efe9;
-  --mood-seal: #4a2418;
-  --wall: #e9d6c1;
+  --mood-bg: #e2d7ca;
+  --mood-seal: #45261b;
+  --wall: #d3c1ad;
 
-  --serif: var(--font-fraunces), "Iowan Old Style", "Times New Roman", serif;
-  --sans: var(--font-manrope), "Segoe UI", system-ui, sans-serif;
-  --display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  /* Two families: a high-contrast Garamond for display, a fine geometric sans for labels. */
+  --serif: var(--font-cormorant), "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  --sans: var(--font-jost), "Jost", "Futura", "Segoe UI", system-ui, sans-serif;
+  --display: var(--serif);
 
   --gutter: clamp(20px, 2.6vw, 48px);
   --header-h: clamp(84px, 9vw, 120px);
@@ -58,11 +60,25 @@ body {
   overflow-x: clip;
   font-family: var(--sans);
   font-size: 16px;
-  line-height: 1.55;
+  font-weight: 400;
+  line-height: 1.6;
   background: var(--mood-bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/* Book typesetting: no lone last word on a paragraph, headings broken evenly. */
+p,
+dd,
+li {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 /* Film grain over the page (below the bottles so the glass stays clean). */
@@ -137,8 +153,8 @@ canvas {
 .eyebrow {
   font-family: var(--sans);
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.24em;
+  font-weight: 500;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--oxblood);
 }

@@ -285,7 +285,7 @@ export function HomeView() {
           <br />
           {BRAND.intro[1]} <em className="italic-accent">{BRAND.introAccent}</em>
         </span>
-        <span className="visually-hidden"> — ÉCORCE, maison de parfum in Accra, Ghana</span>
+        <span className="visually-hidden">. ÉCORCE, maison de parfum in Accra, Ghana</span>
       </h1>
 
       <ol className={styles.dashes} aria-label="Extraits">

@@ -11,7 +11,7 @@ import {
   wrap,
 } from "./math";
 import { hexToRgb, luminance, mixHex, rgbToHex } from "./color";
-import { formatGhs, formatIndex, formatProgress } from "./format";
+import { formatGhs, formatIndex, formatProgress, splitInitial } from "./format";
 
 describe("math", () => {
   it("clamps values into range", () => {
@@ -99,5 +99,27 @@ describe("format", () => {
     expect(formatIndex(10)).toBe("10");
     expect(formatProgress(0.42)).toBe("042");
     expect(formatProgress(1.5)).toBe("100");
+  });
+
+  it("splits a story into its drop cap and the words that follow", () => {
+    expect(splitInitial("The odum tree stands")).toEqual({
+      initial: "T",
+      words: ["he", "odum", "tree", "stands"],
+    });
+  });
+
+  it("keeps the first word whole when it is the drop cap alone", () => {
+    expect(splitInitial("A wood that remembers")).toEqual({
+      initial: "A",
+      words: ["wood", "that", "remembers"],
+    });
+  });
+
+  it("ignores stray whitespace and treats an empty story as no words", () => {
+    expect(splitInitial("  Sika   means gold ")).toEqual({
+      initial: "S",
+      words: ["ika", "means", "gold"],
+    });
+    expect(splitInitial("   ")).toEqual({ initial: "", words: [] });
   });
 });

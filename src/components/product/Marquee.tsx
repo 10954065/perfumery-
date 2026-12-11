@@ -73,7 +73,7 @@ export function Marquee({ scent }: { scent: Scent }) {
 
   const texts = [first, second];
   return (
-    <section ref={section} className={styles.marquee} aria-label={`${scent.name} — extrait de parfum`}>
+    <section ref={section} className={styles.marquee} aria-label={`${scent.name}, extrait de parfum`}>
       {texts.map((text, i) => (
         <div key={i} className={styles.row} data-row={i} aria-hidden="true">
           <div

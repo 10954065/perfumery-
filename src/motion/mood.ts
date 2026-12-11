@@ -11,7 +11,7 @@ export interface Mood {
   wall: string;
 }
 
-export const DEFAULT_MOOD: Mood = { bg: "#f6efe9", seal: "#4a2418", wall: "#e9d6c1" };
+export const DEFAULT_MOOD: Mood = { bg: "#e2d7ca", seal: "#45261b", wall: "#d3c1ad" };
 
 let current: Mood = DEFAULT_MOOD;
 

@@ -54,7 +54,7 @@
   font-size: clamp(80px, 19.5vw, 420px);
   font-weight: 300;
   line-height: 0.78;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: color-mix(in srgb, var(--paper) 92%, var(--oxblood));
   user-select: none;
 }

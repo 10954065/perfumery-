@@ -204,7 +204,7 @@ export function Hero({ scent }: { scent: Scent }) {
           <div>
             <p className="eyebrow">Composed in</p>
             <p className={styles.place}>
-              {scent.origin[0]} — <em>{scent.origin[1]}</em>
+              {scent.origin[0]}, <em>{scent.origin[1]}</em>
             </p>
             <p className={styles.keyNotes}>
               {scent.notes.top.notes[0]} <span aria-hidden="true">✦</span> {scent.notes.heart.notes[0]}{" "}
@@ -231,7 +231,7 @@ export function Hero({ scent }: { scent: Scent }) {
       <p className={styles.counter}>
         Nº {formatIndex(scent.index)} <span>/ {formatIndex(SCENT_COUNT)}</span>
       </p>
-      <p className={styles.strength}>Extrait — {scent.concentration}%</p>
+      <p className={styles.strength}>Extrait · {scent.concentration}%</p>
     </section>
   );
 }

@@ -103,7 +103,7 @@ export function BagDrawer() {
         {lines.length === 0 ? (
           <div className={styles.empty}>
             <p className={styles.emptyTitle}>Nothing here yet.</p>
-            <p>Ten extraits are waiting in the atelier — each one distilled, aged and bottled in Accra.</p>
+            <p>Ten extraits are waiting in the atelier, each one distilled, aged and bottled in Accra.</p>
             <Link href="/" className={styles.ghost} onClick={close}>
               Discover the collection
             </Link>
@@ -122,13 +122,13 @@ export function BagDrawer() {
                 <strong>{formatGhs(subtotal)}</strong>
               </div>
               <p className={styles.note}>
-                Complimentary same-day delivery within Greater Accra, or collect from the maison in Airport Residential
-                Area. Our concierge confirms availability and payment by email or phone.
+                Complimentary delivery the same day within Greater Accra, or collect from the maison in Airport
+                Residential Area. Our concierge confirms availability and payment by email or phone.
               </p>
               <a className={styles.cta} href={mailto} data-cursor="Send">
                 Request this selection
               </a>
-              <p className={styles.soon}>Online checkout with Mobile Money &amp; card — arriving soon.</p>
+              <p className={styles.soon}>Online checkout with Mobile Money &amp; card, arriving soon.</p>
             </footer>
           </>
         )}

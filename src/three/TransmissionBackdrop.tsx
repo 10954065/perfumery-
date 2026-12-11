@@ -31,7 +31,7 @@ export function TransmissionBackdrop() {
   useFrame(({ size }) => {
     const node = mesh.current;
     if (!node) return;
-    material.color.set(sceneFrame.backdrop);
+    material.color.set(sceneFrame.backdropOverride ?? sceneFrame.backdrop);
     node.scale.set(size.width * 4, size.height * 4, 1);
   });
 

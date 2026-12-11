@@ -60,7 +60,7 @@ export function Footer() {
 
       <div className={styles.legal}>
         <span>
-          © {YEAR} {BRAND.name} Parfums — {BRAND.location}
+          © {YEAR} {BRAND.name} Parfums · {BRAND.location}
         </span>
         <span>Prices in Ghana cedis (GHS), taxes included</span>
         <span>Made slowly, in Accra</span>

@@ -17,9 +17,9 @@ const TICK_INNER_R = 59;
 const TICK_LONG_R = 57.8;
 const TICK_OUTER_R = 63;
 const RULE_DOTTED_R = 56;
-// Advances measured in the browser: Fraunces 600 caps (manifesto), Manrope 700 caps (notes).
-const MANIFESTO_TYPE: RingType = { size: 11, min: 8.5, max: 12, advance: 0.58 };
-const NOTES_TYPE: RingType = { size: 3.2, min: 2.8, max: 3.6, advance: 0.52 };
+// Advances measured in the browser: Cormorant Garamond 500 caps (manifesto), Jost 500 caps (notes).
+const MANIFESTO_TYPE: RingType = { size: 11, min: 8.5, max: 12, advance: 0.515 };
+const NOTES_TYPE: RingType = { size: 3.2, min: 2.8, max: 3.6, advance: 0.533 };
 
 function starPath(): string {
   const steps = POINTS * 2;

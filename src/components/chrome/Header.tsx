@@ -20,9 +20,12 @@ const accraTime = new Intl.DateTimeFormat("en-GB", {
   minute: "2-digit",
 });
 
+/** Shown until the clock mounts: same width as the time, no dashes. */
+const TIME_PLACEHOLDER = "··:··";
+
 /** Live time in Accra, rendered only after mount so server and client agree. */
 function useAccraTime(): string {
-  const [time, setTime] = useState("--:--");
+  const [time, setTime] = useState(TIME_PLACEHOLDER);
   useEffect(() => {
     const update = () => setTime(accraTime.format(new Date()));
     update();
@@ -94,11 +97,11 @@ export function Header() {
       <p className={styles.clock}>
         <span className={styles.pulse} aria-hidden="true" />
         <span className={styles.city}>Accra</span>
-        <time aria-label={`Time in Accra: ${time}`}>{time}</time>
+        <time aria-label={time === TIME_PLACEHOLDER ? "Time in Accra" : `Time in Accra: ${time}`}>{time}</time>
         <span className={styles.zone}>GMT</span>
       </p>
 
-      <Link href="/" className={styles.logo} aria-label="ÉCORCE Parfums, Accra — home">
+      <Link href="/" className={styles.logo} aria-label="ÉCORCE Parfums, Accra, home">
         <LogoMark className={styles.mark} />
         <span className={styles.wordmark}>ÉCORCE</span>
         <span className={styles.sub}>Parfums · Accra</span>

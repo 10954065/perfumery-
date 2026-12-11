@@ -31,7 +31,7 @@ function getPlinth(): [THREE.BufferGeometry, THREE.Material] {
   if (!plinthGeometry || !plinthMaterial) {
     plinthGeometry = new RoundedBoxGeometry(PLINTH_WIDTH, 0.6, PLINTH_DEPTH, 4, 0.05);
     plinthGeometry.translate(0, -0.3, 0);
-    const map = stoneTexture("#dcc6a6", "#9c7f5c", 21, true);
+    const map = stoneTexture("#b79e7e", "#7a5f43", 21, true);
     map.repeat.set(2, 1);
     plinthMaterial = new THREE.MeshStandardMaterial({ map, roughness: 0.92 });
   }

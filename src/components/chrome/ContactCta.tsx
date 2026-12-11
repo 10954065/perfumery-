@@ -179,7 +179,7 @@ export function ContactCta() {
   });
 
   const copyLabel =
-    copy === "copied" ? "Address copied" : copy === "failed" ? "Copy unavailable — tap the address" : "Spray & copy";
+    copy === "copied" ? "Address copied" : copy === "failed" ? "Copy unavailable, tap the address" : "Spray & copy";
 
   return (
     <section
@@ -194,7 +194,7 @@ export function ContactCta() {
     >
       <canvas ref={canvas} className={styles.canvas} aria-hidden="true" />
       <div className={styles.copy}>
-        <p className="eyebrow">Akwaaba — the maison is open</p>
+        <p className="eyebrow">Akwaaba · the maison is open</p>
         <h2 id="contact-title" className={styles.title}>
           Come and smell <em>the city.</em>
         </h2>

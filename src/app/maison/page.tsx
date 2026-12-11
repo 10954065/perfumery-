@@ -10,7 +10,7 @@ import styles from "./maison.module.css";
 
 export const metadata: Metadata = {
   title: "The maison",
-  description: `Visit ÉCORCE in ${BOUTIQUE.area}, ${BOUTIQUE.city}: private consultations, bespoke extraits and same-day delivery across Greater Accra.`,
+  description: `Visit ÉCORCE in ${BOUTIQUE.area}, ${BOUTIQUE.city}: private consultations, bespoke extraits and delivery the same day across Greater Accra.`,
 };
 
 const MATERIALS = [
@@ -23,21 +23,21 @@ const MATERIALS = [
 ] as const;
 
 export default function MaisonPage() {
-  const consult = `mailto:${CONCIERGE_EMAIL}?subject=${encodeURIComponent("Private consultation — ÉCORCE Accra")}`;
+  const consult = `mailto:${CONCIERGE_EMAIL}?subject=${encodeURIComponent("Private consultation · ÉCORCE Accra")}`;
 
   return (
     <>
       <main id="main" className={styles.maison}>
         <section className={styles.hero} aria-labelledby="maison-title">
-          <p className="eyebrow">The maison — {BOUTIQUE.city}</p>
+          <p className="eyebrow">The maison · {BOUTIQUE.city}</p>
           <h1 id="maison-title" className={styles.title}>
             A house of scent in the <em>heart of Accra.</em>
           </h1>
           <div className={styles.heroGrid}>
             <p className={styles.lede}>
               Behind a carved iroko door in {BOUTIQUE.area}, ten extraits are distilled, rested and bottled by hand. We
-              work with what this country grows and remembers — heartwood and smoke, kola and cocoa, hibiscus from the
-              market, rain on the Aburi hills — and we let it take its time.
+              work with what this country grows and remembers: heartwood and smoke, kola and cocoa, hibiscus from the
+              market, rain on the Aburi hills. And we let it take its time.
             </p>
             <address className={styles.address}>
               <span className="eyebrow">Find us</span>
@@ -62,7 +62,7 @@ export default function MaisonPage() {
             </h2>
             <p className={styles.body}>
               Every formula begins with a material from home. Our perfumer sources each one by hand and builds the
-              extrait around it — at 22 to 30 percent concentration, aged six weeks in the dark before it is bottled.
+              extrait around it, at 22 to 30 percent concentration, aged six weeks in the dark before it is bottled.
             </p>
             <ul className={styles.materialList}>
               {MATERIALS.map((material) => (
@@ -96,8 +96,8 @@ export default function MaisonPage() {
               Visit &amp; <em>hours</em>
             </h2>
             <p className={styles.body}>
-              Walk-ins are welcome; consultations are by appointment. Ask the concierge for directions — we are a few
-              minutes from Kotoka International Airport.
+              Guests are welcome without appointment; consultations are by appointment. Ask the concierge for
+              directions: we are a few minutes from Kotoka International Airport.
             </p>
             <a href={consult} className={styles.cta}>
               Request an appointment

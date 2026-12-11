@@ -37,10 +37,10 @@ export function glassMaterial(): THREE.MeshPhysicalMaterial {
         ior: 1.48,
         clearcoat: 1,
         clearcoatRoughness: 0.04,
-        attenuationColor: new THREE.Color("#f6eee4"),
+        attenuationColor: new THREE.Color("#eadfce"),
         attenuationDistance: GLASS_ATTENUATION_PX,
-        envMapIntensity: 1.15,
-        specularIntensity: 1,
+        envMapIntensity: 0.95,
+        specularIntensity: 0.85,
       }),
   );
 }
@@ -48,7 +48,7 @@ export function glassMaterial(): THREE.MeshPhysicalMaterial {
 export function goldMaterial(): THREE.MeshStandardMaterial {
   return memo(
     "gold",
-    () => new THREE.MeshStandardMaterial({ color: "#d6a94e", metalness: 1, roughness: 0.2, envMapIntensity: 1.3 }),
+    () => new THREE.MeshStandardMaterial({ color: "#c49d57", metalness: 1, roughness: 0.26, envMapIntensity: 1.05 }),
   );
 }
 
@@ -61,7 +61,7 @@ export function juiceMaterial(color: string): THREE.MeshPhysicalMaterial {
         roughness: 0.18,
         clearcoat: 0.4,
         emissive: color,
-        emissiveIntensity: 0.18,
+        emissiveIntensity: 0.1,
       }),
   );
 }

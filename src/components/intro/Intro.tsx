@@ -9,7 +9,7 @@ import { useRegisterAnchor } from "@/hooks/useRegisterAnchor";
 import { clamp, damp } from "@/lib/math";
 import { emitMist } from "@/lib/mist";
 import { introMist } from "@/three/mistBus";
-import { useSceneStore } from "@/store/sceneStore";
+import { sceneFrame, useSceneStore } from "@/store/sceneStore";
 import { useUiStore } from "@/store/uiStore";
 import styles from "./Intro.module.css";
 
@@ -19,6 +19,8 @@ const DRAIN_PER_SECOND = 0.35;
 const BLOOM_MS = 1100;
 const FADE_MS = 900;
 const RING_LENGTH = 2 * Math.PI * 34;
+/** The intro's wine-dark ground behind the bottle: what its glass refracts until the page is revealed. */
+const INTRO_GLASS_BACKDROP = "#2e1614";
 const INTRO_SCENT = getScent("sika-lumiere") ?? SCENTS[0];
 
 type Stage = "intro" | "bloom" | "leaving" | "gone";
@@ -105,6 +107,16 @@ export function Intro() {
   useEffect(() => {
     if (skipped) setIntroDone(true);
   }, [skipped, setIntroDone]);
+
+  // While the intro covers the page, the bottle's glass refracts the intro's dark ground, not the parchment below.
+  const coversPage = phase === "loading" || phase === "ready";
+  useEffect(() => {
+    if (!coversPage) return;
+    sceneFrame.backdropOverride = INTRO_GLASS_BACKDROP;
+    return () => {
+      sceneFrame.backdropOverride = null;
+    };
+  }, [coversPage]);
 
   useEffect(() => {
     const w = window.innerWidth;
@@ -221,7 +233,7 @@ export function Intro() {
       <div className={styles.top}>
         <p className={styles.brand}>
           <span className={styles.wordmark}>{BRAND.wordmark}</span>
-          <span className={styles.sub}>Maison de parfum — Accra</span>
+          <span className={styles.sub}>Maison de parfum, Accra</span>
         </p>
         <button type="button" className={styles.skip} onClick={skip}>
           Skip intro
@@ -276,7 +288,7 @@ export function Intro() {
           </span>
         </button>
 
-        <p className={styles.coords}>Accra — 5.6037° N, 0.1870° W</p>
+        <p className={styles.coords}>Accra · 5.6037° N, 0.1870° W</p>
       </div>
 
       <div className={styles.bloom} aria-hidden="true" />

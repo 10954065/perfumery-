@@ -76,9 +76,11 @@ describe("mailto", () => {
       { name: "Odum Fumé", size: 50, qty: 2, unitPrice: 3950 },
       { name: "Sika Lumière", size: 100, qty: 1, unitPrice: 6600 },
     ]);
-    expect(email.subject).toBe("Selection request — 2 extrait(s)");
-    expect(email.body).toContain("• Odum Fumé — 50 ml × 2 — GHS 7,900");
+    expect(email.subject).toBe("Selection request: 2 extrait(s)");
+    expect(email.body).toContain("• Odum Fumé, 50 ml × 2, GHS 7,900");
     expect(email.body).toContain("Subtotal: GHS 14,500");
+    // House style: no dashes anywhere in what the customer sends.
+    expect(`${email.subject}\n${email.body}`).not.toMatch(/[\u2010-\u2015\u2212]|--/);
   });
 
   it("encodes the subject and body into a mailto URL", () => {

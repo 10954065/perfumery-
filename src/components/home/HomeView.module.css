@@ -129,13 +129,13 @@
 .sealManifesto {
   /* font-size is set inline by StarSeal so the text closes its ring. */
   font-family: var(--serif);
-  font-weight: 600;
+  font-weight: 500;
   fill: var(--gold);
 }
 
 .sealNotes {
   font-family: var(--sans);
-  font-weight: 700;
+  font-weight: 500;
   fill: var(--gold-soft);
   opacity: 0.85;
 }
@@ -190,7 +190,7 @@
 
 .number {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.24em;
   color: var(--gold-soft);
 }
@@ -203,9 +203,9 @@
   font-family: var(--serif);
   font-size: clamp(46px, 6.4vw, 122px);
   font-style: italic;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 0.95;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   text-shadow: 0 6px 40px rgb(0 0 0 / 0.25);
   animation: nameIn 0.9s var(--ease-out);
 }
@@ -220,7 +220,7 @@
 
 .family {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   opacity: 0.75;
@@ -259,7 +259,7 @@
   padding: 8px 22px;
   border-inline: 1px solid color-mix(in srgb, var(--paper) 25%, transparent);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -285,7 +285,7 @@
   background: color-mix(in srgb, var(--paper) 80%, transparent);
   backdrop-filter: blur(8px);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--oxblood);

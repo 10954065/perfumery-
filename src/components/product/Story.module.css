@@ -8,7 +8,7 @@
   position: sticky;
   top: 0;
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 4vw;
   height: 100svh;
@@ -16,50 +16,90 @@
   overflow: hidden;
 }
 
+/* A book measure: the story reads as a page, not a poster. */
 .text {
+  justify-self: center;
   display: grid;
-  gap: 28px;
+  gap: 26px;
+  width: min(100%, 32rem);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
 }
 
 .words {
   --p: 0;
-  max-width: 22ch;
   font-family: var(--serif);
-  font-size: clamp(28px, 3.3vw, 56px);
-  font-weight: 350;
-  line-height: 1.12;
-  letter-spacing: -0.015em;
+  font-size: clamp(18px, 1.5vw, 24px);
+  font-weight: 400;
+  /* The drop cap below is sized from this leading: change them together. */
+  line-height: 1.6;
+  letter-spacing: 0.005em;
   color: var(--ink);
+  text-wrap: pretty;
   perspective: 600px;
 }
 
-.word {
+/* Each word, the drop cap first, arrives as the pinned stage scrolls on. */
+.word,
+.initial {
   --t: clamp(0, calc((var(--p) * 1.35 * var(--n) - var(--i)) / 5), 1);
+  opacity: calc(0.08 + var(--t) * 0.92);
+}
+
+.word {
   display: inline-block;
   transform-origin: 50% 100%;
   transform: translateY(calc((1 - var(--t)) * 0.5em)) rotateX(calc((1 - var(--t)) * 85deg));
-  opacity: calc(0.08 + var(--t) * 0.92);
+}
+
+/*
+ * A drop cap three lines deep. Cormorant's capitals stand 0.625em tall, so
+ * (2 lines x 1.6 + 0.625) / 0.625 = 6.12em puts its cap line on the first
+ * line's and its baseline on the third line's; the top margin and the 0.7
+ * leading place that baseline, and the negative left margin aligns its ink
+ * with the text edge.
+ */
+.initial {
+  float: left;
+  margin: 0.037em 0.06em 0 -0.03em;
+  font-size: calc((2 * 1.6 + 0.625) / 0.625 * 1em);
+  line-height: 0.7;
+  color: var(--oxblood);
+  transform: translateY(calc((1 - var(--t)) * 0.06em));
 }
 
 .facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px 42px;
-  padding-top: 22px;
+  gap: 16px 40px;
+  padding-top: 20px;
   border-top: 1px solid color-mix(in srgb, var(--oxblood) 18%, transparent);
 }
 
 .facts dt {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--oxblood);
 }
 
 .facts dd {
+  margin-top: 4px;
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: 19px;
   font-style: italic;
 }
 
@@ -87,11 +127,21 @@
     height: 100%;
   }
 
+  .text {
+    justify-self: stretch;
+    gap: 18px;
+  }
+
   .words {
-    font-size: clamp(22px, 5.6vw, 30px);
+    font-size: clamp(16px, 4.3vw, 19px);
+  }
+
+  .facts {
+    gap: 12px 28px;
+    padding-top: 14px;
   }
 
   .facts dd {
-    font-size: 17px;
+    font-size: 16px;
   }
 }

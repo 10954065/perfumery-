@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { hexToRgb } from "@/lib/color";
 import { allNotes, getScent, isScentSlug, otherScents, priceOf, SCENT_COUNT, SCENTS } from "./scents";
-import { CAMPAIGN_CARDS, CAMPAIGN_FILTERS, cardsFor } from "./site";
+import { BOUTIQUE, BRAND, CAMPAIGN_CARDS, CAMPAIGN_FILTERS, CONCIERGE_EMAIL, cardsFor } from "./site";
 
 describe("scent catalogue", () => {
   it("holds ten scents with sequential indices and unique slugs", () => {
@@ -64,5 +64,36 @@ describe("campaign cards", () => {
       expect(cards.length).toBeGreaterThan(0);
       expect(cards.every((card) => card.category === filter)).toBe(true);
     }
+  });
+});
+
+/** Em and en dashes, minus signs, double hyphens and hyphenated words: the house style uses none. */
+const DASH = /[\u2010-\u2015\u2212]|--|[A-Za-z\u00C0-\u00FF]-[A-Za-z\u00C0-\u00FF]|\s-\s/;
+/** Keys that hold identifiers, not wording (slugs are hyphenated by design). */
+const ID_KEYS = new Set(["slug", "scentSlug", "id"]);
+
+function wordingIn(value: unknown, key = ""): string[] {
+  if (ID_KEYS.has(key)) return [];
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.flatMap((item) => wordingIn(item));
+  if (value && typeof value === "object") {
+    return Object.entries(value).flatMap(([childKey, child]) => wordingIn(child, childKey));
+  }
+  return [];
+}
+
+describe("house style", () => {
+  it("recognises the dashes it forbids", () => {
+    for (const bad of ["Woody — Smoky", "11:00 – 20:00", "--:--", "same-day", "Accra - Ghana"]) {
+      expect(bad).toMatch(DASH);
+    }
+    expect("Woody & Smoky · Accra, Ghana").not.toMatch(DASH);
+  });
+
+  it("keeps every customer-facing string free of dashes and hyphens", () => {
+    const wording = [...wordingIn(SCENTS), ...wordingIn(BRAND), ...wordingIn(BOUTIQUE), ...wordingIn(CAMPAIGN_CARDS)];
+    expect(wording.length).toBeGreaterThan(200);
+    expect(wording.filter((text) => DASH.test(text))).toEqual([]);
+    expect(CONCIERGE_EMAIL).not.toMatch(DASH);
   });
 });

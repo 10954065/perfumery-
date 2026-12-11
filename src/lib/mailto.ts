@@ -21,7 +21,7 @@ export function buildOrderEmail(lines: readonly OrderLineView[]): OrderEmail {
   const total = lines.reduce((sum, line) => sum + line.unitPrice * line.qty, 0);
   const rows = lines.map(
     (line) =>
-      `• ${line.name} — ${line.size} ml × ${line.qty} — ${formatGhs(line.unitPrice * line.qty)}`,
+      `• ${line.name}, ${line.size} ml × ${line.qty}, ${formatGhs(line.unitPrice * line.qty)}`,
   );
   const body = [
     "Hello ÉCORCE,",
@@ -38,7 +38,7 @@ export function buildOrderEmail(lines: readonly OrderLineView[]): OrderEmail {
     "",
     "Thank you.",
   ].join("\n");
-  return { subject: `Selection request — ${lines.length} extrait(s)`, body };
+  return { subject: `Selection request: ${lines.length} extrait(s)`, body };
 }
 
 export function buildMailto(to: string, email: OrderEmail): string {

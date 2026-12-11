@@ -9,7 +9,7 @@
   top: 0;
   height: 100svh;
   overflow: hidden;
-  background: radial-gradient(60% 60% at 50% 50%, color-mix(in srgb, #fff 55%, var(--mood-bg)), var(--mood-bg) 70%);
+  background: radial-gradient(60% 60% at 50% 50%, color-mix(in srgb, var(--paper) 30%, var(--mood-bg)), var(--mood-bg) 70%);
 }
 
 .rings {
@@ -49,7 +49,9 @@
   top: 50%;
   left: 50%;
   font-family: var(--display);
-  font-size: clamp(64px, 9vw, 170px);
+  font-size: clamp(38px, 6.6vw, 124px);
+  font-weight: 400;
+  letter-spacing: 0.05em;
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
@@ -98,7 +100,7 @@
 .hint {
   left: var(--gutter);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--oxblood);
@@ -115,7 +117,7 @@
 .counter small {
   font-family: var(--sans);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.16em;
   opacity: 0.6;
 }

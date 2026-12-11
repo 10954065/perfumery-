@@ -5,7 +5,7 @@
   min-height: 100svh;
   padding: calc(var(--header-h) + 20px) var(--gutter) 90px;
   background:
-    radial-gradient(70% 60% at 60% 45%, color-mix(in srgb, #fff 45%, transparent), transparent 70%),
+    radial-gradient(70% 60% at 60% 45%, color-mix(in srgb, var(--paper) 20%, transparent), transparent 70%),
     linear-gradient(180deg, var(--wall), color-mix(in srgb, var(--wall) 70%, var(--mood-bg)));
   overflow: hidden;
 }
@@ -65,19 +65,22 @@
 
 .line1 {
   font-family: var(--display);
-  font-size: clamp(72px, 11.5vw, 220px);
-  letter-spacing: -0.01em;
+  /* Sized so the longest name (nine capitals) fits the copy column on one line. */
+  font-size: clamp(38px, 6.2vw, 116px);
+  font-weight: 400;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--oxblood);
 }
 
 .line2 {
   padding-left: 0.32em;
   font-family: var(--serif);
-  font-size: clamp(78px, 12vw, 232px);
+  font-size: clamp(64px, 10.4vw, 200px);
   font-style: italic;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--red);
 }
 
@@ -99,7 +102,7 @@
   left: calc(100% + 12px);
   font-family: var(--sans);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: 0.22em;
   color: var(--oxblood);
   white-space: nowrap;
@@ -110,7 +113,7 @@
   align-items: center;
   gap: 16px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--oxblood);
@@ -159,7 +162,7 @@
   padding: 0 18px;
   border-radius: 999px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.12em;
   color: var(--oxblood);
   transition:
@@ -187,7 +190,7 @@
   background: var(--oxblood);
   color: var(--paper);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   box-shadow: 0 16px 34px -18px var(--oxblood);
@@ -238,7 +241,7 @@
 
 .stampRing {
   font-size: 7.6px;
-  font-weight: 700;
+  font-weight: 500;
   fill: var(--oxblood);
   transform-origin: 0 0;
   animation: spin 26s linear infinite;
@@ -314,9 +317,14 @@
   position: absolute;
   /* Above the WebGL plinth, like .copy; hidden with it until the intro is done. */
   z-index: calc(var(--z-canvas) + 1);
-  bottom: 30px;
+  bottom: 22px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  /* A parchment pill keeps the caption legible over the campaign prints. */
+  background: color-mix(in srgb, var(--mood-bg) 86%, transparent);
+  backdrop-filter: blur(6px);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--oxblood);

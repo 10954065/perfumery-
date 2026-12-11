@@ -11,9 +11,9 @@ export const BRAND = {
   collection: "Collection Nº1",
   intro: ["Ten extraits distilled", "from wood, resin"],
   introAccent: "& skin.",
-  location: "Accra — Ghana",
+  location: "Accra, Ghana",
   manifesto: "We distil · We remember · We wait · We burn slow · Akwaaba · ",
-  ribbon: "Distilled in Accra ✦ Ten extraits ✦ Wood, resin & skin ✦ Maison de parfum — Accra ✦ ",
+  ribbon: "Distilled in Accra ✦ Ten extraits ✦ Wood, resin & skin ✦ Maison de parfum, Accra ✦ ",
 } as const;
 
 export const BOUTIQUE = {
@@ -22,9 +22,9 @@ export const BOUTIQUE = {
   country: "Ghana",
   timezone: "Africa/Accra",
   hours: [
-    { days: "Tuesday — Saturday", time: "11:00 — 20:00" },
-    { days: "Sunday", time: "13:00 — 18:00, by appointment" },
-    { days: "Monday", time: "Closed — the atelier rests" },
+    { days: "Tuesday to Saturday", time: "11:00 to 20:00" },
+    { days: "Sunday", time: "13:00 to 18:00, by appointment" },
+    { days: "Monday", time: "Closed, the atelier rests" },
   ],
   services: [
     {
@@ -37,13 +37,13 @@ export const BOUTIQUE = {
     },
     {
       title: "Delivered across Accra",
-      body: "Same-day courier within Greater Accra, wrapped in hand-woven ribbon. Nationwide delivery on request.",
+      body: "Courier the same day within Greater Accra, tied with ribbon woven by hand. Nationwide delivery on request.",
     },
   ],
 } as const;
 
-/** Placeholder — replace with the maison's real concierge address before launch. */
-export const CONCIERGE_EMAIL = "concierge@ecorce-accra.com";
+/** Placeholder: replace with the maison's real concierge address before launch. */
+export const CONCIERGE_EMAIL = "concierge@ecorceaccra.com";
 
 export type CampaignCategory = "atelier" | "campaign" | "night" | "skin";
 export type CampaignArt =

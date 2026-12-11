@@ -149,9 +149,9 @@ interface LabelPalette {
 }
 
 const LABEL_PALETTES: Record<LabelStyle, LabelPalette> = {
-  cream: { paper: "#f1e6d4", ink: "#6e1a1e", rule: "#b08a4a" },
-  noir: { paper: "#17110f", ink: "#d9b25e", rule: "#c9a04e" },
-  oxblood: { paper: "#6e1a1e", ink: "#f3e4cf", rule: "#d9b25e" },
+  cream: { paper: "#e4d7c2", ink: "#5c1c1e", rule: "#a68752" },
+  noir: { paper: "#17110f", ink: "#c9a865", rule: "#b0935c" },
+  oxblood: { paper: "#5c1c1e", ink: "#eadcc6", rule: "#c9a865" },
 };
 
 function cssFont(variable: string, fallback: string): string {
@@ -174,8 +174,8 @@ function drawLabel(canvas: HTMLCanvasElement, scent: Scent): void {
   if (!ctx) return;
   const { width: w, height: h } = canvas;
   const palette = LABEL_PALETTES[scent.bottle.label];
-  const serif = cssFont("--font-fraunces", "Georgia, serif");
-  const sans = cssFont("--font-manrope", "Helvetica, Arial, sans-serif");
+  const serif = cssFont("--font-cormorant", "Garamond, Georgia, serif");
+  const sans = cssFont("--font-jost", "Futura, Helvetica, Arial, sans-serif");
 
   ctx.fillStyle = palette.paper;
   ctx.fillRect(0, 0, w, h);
@@ -190,9 +190,9 @@ function drawLabel(canvas: HTMLCanvasElement, scent: Scent): void {
   ctx.textBaseline = "middle";
   const letterSpaced = (text: string) => text.split("").join(" ");
 
-  ctx.font = `600 ${Math.round(w * 0.06)}px ${sans}`;
+  ctx.font = `500 ${Math.round(w * 0.06)}px ${sans}`;
   ctx.fillText(letterSpaced("ÉCORCE"), w / 2, h * 0.16);
-  ctx.font = `600 ${Math.round(w * 0.026)}px ${sans}`;
+  ctx.font = `500 ${Math.round(w * 0.026)}px ${sans}`;
   ctx.fillText(letterSpaced("MAISON DE PARFUM · ACCRA"), w / 2, h * 0.24);
 
   const nameFont = (size: number) => `italic 500 ${size}px ${serif}`;
@@ -210,8 +210,8 @@ function drawLabel(canvas: HTMLCanvasElement, scent: Scent): void {
   ctx.closePath();
   ctx.fill();
 
-  ctx.font = `600 ${Math.round(w * 0.028)}px ${sans}`;
-  ctx.fillText(letterSpaced(`Nº ${formatIndex(scent.index)} — EXTRAIT DE PARFUM`), w / 2, h * 0.82);
+  ctx.font = `500 ${Math.round(w * 0.028)}px ${sans}`;
+  ctx.fillText(letterSpaced(`Nº ${formatIndex(scent.index)} · EXTRAIT DE PARFUM`), w / 2, h * 0.82);
   ctx.font = `500 ${Math.round(w * 0.024)}px ${sans}`;
   ctx.fillText(letterSpaced("50 ML · 1.7 FL OZ"), w / 2, h * 0.885);
 }

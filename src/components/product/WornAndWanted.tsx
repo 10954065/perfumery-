@@ -83,7 +83,7 @@ export function WornAndWanted({ scent }: { scent: Scent }) {
                 onClick={guardDrag}
                 data-cursor="Wear"
                 draggable={false}
-                aria-label={`${card.title} — ${related?.name ?? "campaign"}`}
+                aria-label={`${card.title}, ${related?.name ?? "campaign"}`}
               >
                 <CampaignArt art={card.art} scentSlug={card.scentSlug} className={styles.photoArt} />
                 <span className={styles.photoCaption}>

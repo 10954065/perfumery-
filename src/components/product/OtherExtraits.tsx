@@ -116,7 +116,7 @@ export function OtherExtraits({ scent }: { scent: Scent }) {
                 href={`/extraits/${item.slug}`}
                 className={styles.cardFace}
                 onClick={(event) => onCardClick(event, i)}
-                aria-label={yours ? `${item.name} — the extrait you are viewing` : `View ${item.name}`}
+                aria-label={yours ? `${item.name}, the extrait you are viewing` : `View ${item.name}`}
                 aria-current={yours ? "page" : undefined}
                 data-cursor={yours ? "Yours" : "View"}
                 draggable={false}

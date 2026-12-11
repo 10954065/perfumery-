@@ -54,7 +54,9 @@ export const useSceneStore = create<SceneState>()((set, get) => ({
  * Per-frame values shared with the renderer without React re-renders
  * (hot path: written by page tickers, read by the scene every frame).
  */
-export const sceneFrame = {
+export const sceneFrame: { backdrop: string; backdropOverride: string | null } = {
   /** Colour the glass refracts (the page background behind the bottles). */
-  backdrop: "#f6efe9",
+  backdrop: "#e2d7ca",
+  /** Set while a full-screen layer (the intro) hides the page, so the glass refracts that layer instead. */
+  backdropOverride: null,
 };

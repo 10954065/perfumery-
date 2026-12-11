@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main id="main" className={styles.page}>
-      <p className="eyebrow">404 — Not in the atelier</p>
+      <p className="eyebrow">404 · Not in the atelier</p>
       <h1 className={styles.title}>
         This bottle is <em>empty.</em>
       </h1>

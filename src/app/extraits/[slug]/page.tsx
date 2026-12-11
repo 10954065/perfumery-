@@ -19,11 +19,11 @@ export async function generateMetadata({ params }: ExtraitPageProps): Promise<Me
   const { slug } = await params;
   const scent = getScent(slug);
   if (!scent) return {};
-  const description = `${scent.tagline} ${scent.description} Extrait de parfum, ${scent.concentration}% — from ${formatGhs(scent.prices[50])}. Distilled in Accra.`;
+  const description = `${scent.tagline} ${scent.description} Extrait de parfum at ${scent.concentration}%, from ${formatGhs(scent.prices[50])}. Distilled in Accra.`;
   return {
     title: scent.name,
     description,
-    openGraph: { title: `${scent.name} — ÉCORCE Accra`, description },
+    openGraph: { title: `${scent.name} · ÉCORCE Accra`, description },
   };
 }
 

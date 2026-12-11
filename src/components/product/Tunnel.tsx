@@ -99,7 +99,7 @@ export function Tunnel({ scent }: { scent: Scent }) {
           ))}
         </div>
         <div ref={slot} className={styles.slot} aria-hidden="true" />
-        <p className={styles.hint}>Into the scent — keep scrolling</p>
+        <p className={styles.hint}>Into the scent, keep scrolling</p>
         <p className={styles.counter}>
           <span ref={counter}>000</span> <small>/ 100</small>
         </p>
